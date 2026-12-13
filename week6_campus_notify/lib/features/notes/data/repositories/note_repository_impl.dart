@@ -31,17 +31,30 @@ class NoteRepositoryImpl implements NoteRepository {
     required String title,
     String body = '',
   }) async {
+    final trimmedTitle = title.trim();
+    if (trimmedTitle.isEmpty) {
+      return (
+        note: null,
+        failure: const LocalFailure('Judul catatan tidak boleh kosong.'),
+      );
+    }
     try {
       final db = await _openDb();
       final now = DateTime.now();
       final id = await db.insert(
         'notes',
         NoteModel(
-          title: title, body: body, updatedAt: now, dirty: true
+          title: trimmedTitle, body: body, updatedAt: now, dirty: true
         ).toMap(),
       );
       return (
-        note: Note(id: id, title: title, body: body, updatedAt: now, dirty: true),
+        note: Note(
+          id: id,
+          title: trimmedTitle,
+          body: body,
+          updatedAt: now,
+          dirty: true,
+        ),
         failure: null,
       );
     } catch (e) {
