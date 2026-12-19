@@ -6,6 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
+      - run: flutter pub get
+        working-directory: 02-week-2-declarative-ui-responsive-design
       - run: flutter analyze
+        working-directory: 02-week-2-declarative-ui-responsive-design
       - run: flutter test
         working-directory: 02-week-2-declarative-ui-responsive-design
