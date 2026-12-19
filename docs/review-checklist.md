@@ -10,6 +10,7 @@ Dokumen ini berisi simulasi perbaikan 3 pesan commit lama dari riwayat repositor
 | `feat:week 5 laporan dan screenshoot` | `docs(week5): tambah laporan praktikum dan screenshot verifikasi` | Pesan lama keliru memakai tipe `feat` untuk file dokumentasi, tidak memberi spasi setelah `:`, tidak memiliki scope yang terstruktur, dan kurang jelas tujuannya. Pesan baru memperbaiki tipe menjadi `docs`, menetapkan scope `week5`, serta menjelaskan isi laporan dan bukti screenshot verifikasinya. |
 | `Week 7 Praktikum 2: refactor` | `refactor(notes): pisahkan layer domain dan data + lolos analyze & test` | Pesan lama menempatkan label pekan di depan tanpa format `tipe(scope): deskripsi`, tidak menyebut fitur mana yang di-refactor, dan tidak menjelaskan hasil atau buktinya. Pesan baru menggunakan format `refactor(notes)` untuk menunjuk fitur `notes`, menjelaskan pemisahan layer `domain` dan `data`, serta menyertakan bukti verifikasi (`analyze & test`). |
 
+
 # Checklist Kesiapan Tengah Semester (Mid Review)
 
 Repository: `244107020112_mobile_course`  
@@ -32,3 +33,4 @@ Fokus Mid Review bukan pada banyaknya fitur, melainkan fondasi kode, pengujian, 
 - `flutter analyze` -> `No issues found!`
 - `dart format --set-exit-if-changed 02-week-2-declarative-ui-responsive-design\test\widget_test.dart` -> `Formatted 1 file (0 changed)`
 - `flutter test` (di `02-week-2-declarative-ui-responsive-design`) -> `All tests passed!`
+
