@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 02-week-2-declarative-ui-responsive-design/responsive_dashboard
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.2'
+          cache: true
+
+      - name: Pub get (responsive_dashboard)
+        run: flutter pub get
+
+      - name: Analyze (responsive_dashboard)
+        run: flutter analyze
+
+      - name: Test (responsive_dashboard)
+        run: flutter test
