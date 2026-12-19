@@ -1,14 +1,41 @@
 name: ci
-on: [pull_request]
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: subosito/flutter-action@v2
-      - run: flutter pub get
+        with:
+          channel: stable
+
+      - name: Pub get (parent)
         working-directory: 02-week-2-declarative-ui-responsive-design
-      - run: flutter analyze
+        run: flutter pub get
+
+      - name: Analyze (parent)
         working-directory: 02-week-2-declarative-ui-responsive-design
-      - run: flutter test
+        run: flutter analyze
+
+      - name: Test (parent)
         working-directory: 02-week-2-declarative-ui-responsive-design
+        run: flutter test
+
+      - name: Pub get (responsive_dashboard)
+        working-directory: 02-week-2-declarative-ui-responsive-design/responsive_dashboard
+        run: flutter pub get
+
+      - name: Analyze (responsive_dashboard)
+        working-directory: 02-week-2-declarative-ui-responsive-design/responsive_dashboard
+        run: flutter analyze
+
+      - name: Test (responsive_dashboard)
+        working-directory: 02-week-2-declarative-ui-responsive-design/responsive_dashboard
+        run: flutter test
