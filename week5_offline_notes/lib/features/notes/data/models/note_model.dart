@@ -9,6 +9,7 @@ class NoteModel extends Note {
     super.dirty = false,
   });
 
+  @override
   Map<String, Object?> toMap() => {
         'id': id,
         'title': title,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../data/local/note.dart';
+import 'package:week5_offline_notes/features/notes/domain/entities/note.dart';
 import '../data/repositories/note_repositories.dart';
 
 final noteDetailProvider = FutureProvider.autoDispose.family<Note?, int>((ref, id) async {

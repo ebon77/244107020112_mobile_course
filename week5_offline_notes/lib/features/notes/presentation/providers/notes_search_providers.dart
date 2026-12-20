@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../domain/entities/note.dart';
+import '../../domain/usecases/filter_notes.dart';
 import '../../../../data/repositories/note_repository.dart';
-import '../domain/usecases/filter_notes.dart';
 
 final filterNotesUseCaseProvider = Provider<FilterNotesUseCase>((ref) {
   return const FilterNotesUseCase();

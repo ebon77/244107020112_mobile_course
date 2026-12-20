@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:week5_offline_notes/data/local/note.dart';
+import 'package:week5_offline_notes/features/notes/domain/entities/note.dart';
 import 'package:week5_offline_notes/data/repositories/note_repository.dart';
 import 'package:week5_offline_notes/pages/notes_page.dart';
 
