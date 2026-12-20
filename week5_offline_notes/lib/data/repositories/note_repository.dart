@@ -1,10 +1,13 @@
+// ignore_for_file: unused_import
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqflite/sqflite.dart';
+import '../../core/failures.dart';
 import '../local/db.dart';
-import '../local/note.dart';
+import '../../features/notes/domain/entities/note.dart';
 
-final noteRepositoryProvider =
-    Provider<NoteRepository>((ref) => NoteRepository());
+final noteRepositoryProvider = Provider<NoteRepository>((ref) {
+  return const NoteRepository();
+});
 
 final notesProvider = FutureProvider<List<Note>>((ref) async {
   final repo = ref.watch(noteRepositoryProvider);
@@ -12,7 +15,7 @@ final notesProvider = FutureProvider<List<Note>>((ref) async {
 }, retry: (error, stackTrace) => null);
 
 class NoteRepository {
-  NoteRepository({Future<Database> Function()? openDb})
+  const NoteRepository({Future<Database> Function()? openDb})
       : _openDb = openDb ?? openNotesDb;
 
   final Future<Database> Function() _openDb;

@@ -5,6 +5,19 @@ import '../data/repositories/note_repository.dart';
 import '../data/sync.dart';
 import '../widgets/note_tile.dart';
 
+final searchQueryProvider = NotifierProvider<SearchQueryNotifier, String>(
+  SearchQueryNotifier.new,
+);
+
+class SearchQueryNotifier extends Notifier<String> {
+  @override
+  String build() => '';
+
+  void setQuery(String query) {
+    state = query;
+  }
+}
+
 class NotesPage extends ConsumerWidget {
   const NotesPage({super.key});
 
@@ -67,10 +80,20 @@ class NotesPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final notesAsync = ref.watch(notesProvider);
+    final query = ref.watch(searchQueryProvider).toLowerCase().trim();
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Catatan Offline'),
+        title: TextField(
+          decoration: const InputDecoration(
+            hintText: 'Cari judul...',
+            border: InputBorder.none,
+            hintStyle: TextStyle(color: Colors.white70),
+          ),
+          style: const TextStyle(color: Colors.white),
+          onChanged: (val) =>
+              ref.read(searchQueryProvider.notifier).setQuery(val),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.sync),
@@ -125,13 +148,26 @@ class NotesPage extends ConsumerWidget {
             );
           }
 
+          final displayNotes = notes
+              .where((n) => n.title.toLowerCase().contains(query))
+              .toList();
+
+          if (displayNotes.isEmpty) {
+            return const Center(
+              child: Text(
+                'Catatan tidak ditemukan.',
+                style: TextStyle(fontSize: 16, color: Colors.grey),
+              ),
+            );
+          }
+
           return RefreshIndicator(
             onRefresh: () async => ref.refresh(notesProvider.future),
             child: ListView.builder(
               padding: const EdgeInsets.symmetric(vertical: 8),
-              itemCount: notes.length,
+              itemCount: displayNotes.length,
               itemBuilder: (context, index) {
-                final note = notes[index];
+                final note = displayNotes[index];
                 return NoteTile(
                   note: note,
                   onTap: () async {

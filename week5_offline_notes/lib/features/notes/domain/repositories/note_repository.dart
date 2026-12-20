@@ -1,5 +1,5 @@
-import '../../domain/entities/note.dart';
-import '../../../../core/failures.dart';
+import '../entities/note.dart';
+import 'package:week5_offline_notes/core/failures.dart';
 
 abstract class NoteRepository {
   Future<({List<Note> notes, Failure? failure})> fetchNotes();
