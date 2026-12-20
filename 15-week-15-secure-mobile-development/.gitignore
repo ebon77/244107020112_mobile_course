@@ -1,0 +1,14 @@
+# .gitignore additions for secure mobile development
+/build/
+.dart_tool/
+.vscode/settings.json
+*.jks
+*.keystore
+key.properties
+google-services.json
+GoogleService-Info.plist
+*.pem
+*.key
+*.cer
+*.crt
+build/symbols/
