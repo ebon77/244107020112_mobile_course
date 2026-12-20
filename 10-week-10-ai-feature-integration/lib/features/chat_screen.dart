@@ -11,19 +11,18 @@ class ChatMessage {
   final DateTime timestamp;
 }
 
-class ChatMessagesNotifier extends Notifier<List<ChatMessage>> {
-  bool isLoading = false;
+class ChatMessagesNotifier extends StateNotifier<List<ChatMessage>> {
+  ChatMessagesNotifier(this._aiService)
+      : super([
+          ChatMessage(
+            text: 'Halo! Saya asisten AI Anda. Ada yang bisa saya bantu terkait catatan atau tugas Anda?',
+            isUser: false,
+            timestamp: DateTime.now(),
+          )
+        ]);
 
-  @override
-  List<ChatMessage> build() {
-    return [
-      ChatMessage(
-        text: 'Halo! Saya asisten AI Anda. Ada yang bisa saya bantu terkait catatan atau tugas Anda?',
-        isUser: false,
-        timestamp: DateTime.now(),
-      )
-    ];
-  }
+  final AIService _aiService;
+  bool isLoading = false;
 
   Future<void> sendMessage(String text) async {
     if (text.trim().isEmpty || isLoading) return;
@@ -33,8 +32,7 @@ class ChatMessagesNotifier extends Notifier<List<ChatMessage>> {
     isLoading = true;
 
     try {
-      final aiService = ref.read(aiServiceProvider);
-      final reply = await aiService.ask(text);
+      final reply = await _aiService.ask(text);
       final aiMsg = ChatMessage(text: reply, isUser: false, timestamp: DateTime.now());
       state = [...state, aiMsg];
     } catch (e) {
@@ -51,7 +49,9 @@ class ChatMessagesNotifier extends Notifier<List<ChatMessage>> {
 }
 
 final chatMessagesProvider =
-    NotifierProvider<ChatMessagesNotifier, List<ChatMessage>>(ChatMessagesNotifier.new);
+    StateNotifierProvider<ChatMessagesNotifier, List<ChatMessage>>((ref) {
+  return ChatMessagesNotifier(ref.watch(aiServiceProvider));
+});
 
 class ChatScreen extends ConsumerStatefulWidget {
   const ChatScreen({super.key});
@@ -112,7 +112,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           ElevatedButton(
             onPressed: () async {
               await ref.read(aiServiceProvider).saveApiKey(_apiKeyController.text);
-              if (context.mounted) {
+              if (mounted) {
                 Navigator.pop(context);
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('API Key berhasil disimpan securely!')),
