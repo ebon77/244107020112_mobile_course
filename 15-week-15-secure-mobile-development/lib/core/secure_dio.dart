@@ -1,6 +1,7 @@
 library;
 
 import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 
@@ -19,10 +20,11 @@ Dio createSecureDio(String baseUrl) {
       // context.setTrustedCertificatesBytes(certBytes);
 
       final client = HttpClient(context: context);
-      client.badCertificateCallback = (X509Certificate cert, String host, int port) {
-        // SELALU return false untuk mencegah serangan Man-in-the-Middle (MitM)
-        return false;
-      };
+      client.badCertificateCallback =
+          (X509Certificate cert, String host, int port) {
+            // SELALU return false untuk mencegah serangan Man-in-the-Middle (MitM)
+            return false;
+          };
       return client;
     },
   );

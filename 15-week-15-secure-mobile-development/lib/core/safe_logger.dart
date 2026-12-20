@@ -16,6 +16,9 @@ class SafeLogger {
   static String _sanitize(String message) {
     // Implementasi sederhana pembersihan string sensitif
     // Di produksi, gunakan Regex untuk filter pola seperti token/email
-    return message.replaceAll(RegExp(r'access_token:.*'), 'access_token: [REDACTED]');
+    return message.replaceAll(
+      RegExp(r'access_token:.*'),
+      'access_token: [REDACTED]',
+    );
   }
 }
