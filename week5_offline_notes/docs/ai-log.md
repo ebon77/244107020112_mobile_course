@@ -156,3 +156,17 @@ Untuk verifikasi visual, jalankan aplikasi dan lakukan:
 - File `data/local/note.dart` telah dihapus karena entity `Note` kini berada di domain layer
 - Semua impor telah disinkronkan menggunakan package-style imports (`package:week5_offline_notes/...`)
 - Semua test menghasilkan output hijau
+
+## 10. Refleksi (Sudut Pandang Orang Pertama)
+
+1. **Satu Halusinasi AI yang Ditemukan:**
+   AI sempat berasumsi adanya file `lib/features/notes/data/repositories/note_repository_impl.dart` karena pola Clean Architecture standar, padahal proyek ini masih menggunakan `lib/data/repositories/note_repository.dart` dari modul sebelumnya. Saya membuktikannya dengan menjalankan `ls` dan menemukan file impl tersebut memang belum dibuat, sehingga saya harus menyesuaikan import manual.
+
+2. **Prompt yang Paling Membantu:**
+   Prompt review sebagai "Senior Dev" dengan fokus arsitektur dan test. Bagian yang paling banyak berubah adalah pemindahan logika filter dari `build` method di `NotesPage` (UI) ke `FilterNotesUseCase` (Domain), yang secara drastis membersihkan widget dari logika bisnis.
+
+3. **Satu Refactor yang Dilakukan pada Kode AI:**
+   AI menyarankan penggunaan `SQL LIKE` di repository untuk efisiensi. Namun, saya merefaktor saran ini dengan tetap menggunakan *client-side filtering* pada `AsyncValue` Riverpod. Alasannya, dataset lokal relatif kecil dan reaktivitas instan saat mengetik (*on-device search*) jauh lebih responsif tanpa harus membuka-tutup koneksi database pada setiap *keystroke*.
+
+4. **Keputusan Terima/Tolak yang Paling Sulit:**
+   Keputusan tersulit adalah memindahkan entity `Note` dari `data/local/` ke `domain/entities/`. Meskipun ini adalah standar Clean Architecture (agar `domain` tidak tergantung `data`), perubahan ini memicu *breaking changes* pada hampir 10 file (termasuk test dan UI). Namun, demi integritas arsitektur jangka panjang, saya memutuskan untuk menerima dan memperbaikinya secara menyeluruh.
